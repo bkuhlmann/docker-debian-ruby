@@ -5,7 +5,7 @@ FROM debian:13.8
 LABEL description="Alchemists Debian Ruby"
 LABEL maintainer="Brooke Kuhlmann <brooke@alchemists.io>"
 
-ARG GIT_VERSION=2.56.1
+ARG GIT_VERSION=2.98.0
 ARG RUBY_VERSION=4.0.10
 ARG RUBY_SHA=1537f7a6003c436546ecab6b48b6e7725a9af2328f45a8af7f42f41c5df90ab8
 ARG RUSTUP_VERISON=1.29.2
