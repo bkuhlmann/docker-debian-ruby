@@ -6,8 +6,8 @@ LABEL description="Alchemists Debian Ruby"
 LABEL maintainer="Brooke Kuhlmann <brooke@alchemists.io>"
 
 ARG GIT_VERSION=2.98.0
-ARG RUBY_SHA=1537f7a6003c436546ecab6b48b6e7725a9af2328f45a8af7f42f41c5df90ab8
-ARG RUBY_VERSION=4.0.10
+ARG RUBY_SHA=8376efd7f7bc01d7ab3af91da06f84eac2116092a06f1d01123eef4c0aba0236
+ARG RUBY_VERSION=4.1.0
 ARG RUST_TOOLCHAIN_VERSION=1.101.0
 ARG RUSTUP_VERISON=1.29.4
 
@@ -150,7 +150,6 @@ RUN <<STEPS
   rm -f git-$GIT_VERSION.tar
   rm -f git-$GIT_VERSION.tar.sign
 
-
   # Ruby (download)
   curl --fail \
        --silent \
@@ -167,6 +166,9 @@ RUN <<STEPS
   # Ruby (build)
   autoconf
   gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"
+  # full RELRO: "-z now" disables lazy binding so the loader can map the GOT read-only at startup
+  # https://github.com/docker-library/ruby/pull/529
+  export LDFLAGS='-Wl,-z,relro -Wl,-z,now';
   ./configure --build="$gnuArch" \
               --disable-install-doc \
               --enable-shared ${rustArch:+--enable-yjit} ${rustArch:+--enable-zjit}
